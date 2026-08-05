@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
-  basePath: "/portfolio",
+  // basePath: '/portfolio',   ← DELETE THIS LINE
   typescript: {
     ignoreBuildErrors: true,
   },
