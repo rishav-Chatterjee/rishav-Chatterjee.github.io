@@ -1,44 +1,26 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-    const isDarkMode = document.documentElement.classList.contains('dark');
-    setIsDark(isDarkMode);
-  }, []);
-
-  const toggleTheme = () => {
-    const html = document.documentElement;
-    if (html.classList.contains('dark')) {
-      html.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-      setIsDark(false);
-    } else {
-      html.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-      setIsDark(true);
+  const toggle = () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // Storage can be blocked; the theme still applies for this visit.
     }
   };
 
-  if (!isMounted) return null;
-
   return (
     <button
-      onClick={toggleTheme}
-      className="fixed bottom-6 right-6 z-50 glass-sm p-3 rounded-full shadow-lg transition-smooth hover:scale-110 hover:bg-white/15 dark:hover:bg-white/10"
-      aria-label="Toggle theme"
+      type="button"
+      onClick={toggle}
+      aria-label="Switch between light and dark theme"
+      className="grid size-11 place-items-center rounded-lg transition-colors hover:bg-white/15"
     >
-      {isDark ? (
-        <Sun className="h-6 w-6 text-yellow-400" />
-      ) : (
-        <Moon className="h-6 w-6 text-slate-700" />
-      )}
+      <Moon className="size-5 dark:hidden" aria-hidden />
+      <Sun className="hidden size-5 dark:block" aria-hidden />
     </button>
   );
 }

@@ -2,16 +2,16 @@
 
 # 🚀 Rishav Chatterjee — Developer Portfolio
 
-**Full-Stack Developer · MERN Specialist · 6+ Years of Experience**
+**Full-Stack Engineer · Real-Time Web Apps · 7 Years of Experience**
 
 _Crafting reliable, high-performance web applications_
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
 [![Deployed on GitHub Pages](https://img.shields.io/badge/Deployed-GitHub_Pages-222?style=flat-square&logo=github)](https://rishav-chatterjee.github.io)
 
-[![Portfolio Preview](https://raw.githubusercontent.com/rishav-Chatterjee/portfolio/main/public/preview.png)](https://rishav-chatterjee.github.io)
+[![Portfolio Preview](public/og-image.png)](https://rishav-chatterjee.github.io)
 
 > 🔗 **Live Site:** [rishav-chatterjee.github.io](https://rishav-chatterjee.github.io)
 
@@ -34,7 +34,7 @@ _Crafting reliable, high-performance web applications_
 
 ## 👨‍💻 About
 
-This is the source code for my personal developer portfolio — a fast, responsive, single-page application built with **Next.js 15** and deployed via **GitHub Actions** to **GitHub Pages**.
+This is the source code for my personal developer portfolio — a fast, responsive, single-page application built with **Next.js 16** and deployed via **GitHub Actions** to **GitHub Pages**.
 
 The portfolio highlights my experience as a Full-Stack MERN Developer at **DigiAIR Technologies & Analytics Pvt. Ltd.**, my technical skills, featured projects, and ways to get in touch.
 
@@ -46,8 +46,9 @@ The portfolio highlights my experience as a Full-Stack MERN Developer at **DigiA
 - 📱 **Fully Responsive** — works seamlessly on mobile, tablet, and desktop
 - 🎨 **Modern UI** — clean design with Tailwind CSS and Shadcn UI components
 - 🤖 **CI/CD Pipeline** — auto-deploys to GitHub Pages on every push to `main`
-- 🌙 **Dark Mode Ready** — system-preference-aware theming
-- 📬 **Contact Form** — integrated email contact via EmailJS or similar
+- 🌙 **Dark Mode** — follows the system preference, with a manual toggle
+- 🖊 **Interactive Hero** — two whiteboards that mirror each other as you draw (simulated in the browser)
+- 📄 **One Content File** — all resume content lives in `lib/resume.ts`
 - ♿ **Accessible** — semantic HTML with proper ARIA attributes
 
 ---
@@ -56,10 +57,9 @@ The portfolio highlights my experience as a Full-Stack MERN Developer at **DigiA
 
 | Layer       | Technology                             |
 | ----------- | -------------------------------------- |
-| Framework   | Next.js 15 (App Router, Static Export) |
+| Framework   | Next.js 16 (App Router, Static Export) |
 | Language    | TypeScript                             |
 | Styling     | Tailwind CSS, Shadcn UI                |
-| Animations  | Framer Motion / CSS transitions        |
 | Icons       | Lucide React                           |
 | Package Mgr | pnpm                                   |
 | CI/CD       | GitHub Actions                         |
@@ -79,16 +79,20 @@ portfolio/
 │   ├── page.tsx              # Home page
 │   └── globals.css           # Global styles
 ├── components/
-│   ├── Hero.tsx              # Hero section
-│   ├── About.tsx             # About & skills section
-│   ├── Experience.tsx        # Work experience timeline
-│   ├── Projects.tsx          # Featured projects grid
-│   └── Contact.tsx           # Contact form & links
+│   ├── header.tsx            # Navigation, theme toggle, resume link
+│   ├── hero.tsx              # Hero section
+│   ├── sync-demo.tsx         # Interactive synced whiteboards
+│   ├── results.tsx           # Key figures
+│   ├── experience.tsx        # Work experience
+│   ├── projects.tsx          # Projects
+│   ├── skills.tsx            # Skills and education
+│   └── contact.tsx           # Contact links and footer
+├── lib/
+│   └── resume.ts             # All page content (edit this first)
 ├── public/
-│   ├── .nojekyll             # Required for GitHub Pages + Next.js
-│   └── preview.png           # OG image / README preview
+│   ├── Rishav_Resume.pdf     # Downloadable resume
+│   └── og-image.png          # Social share image
 ├── next.config.mjs           # Next.js config (static export)
-├── tailwind.config.ts
 ├── tsconfig.json
 └── package.json
 ```
@@ -174,34 +178,23 @@ pnpm build
 
 ## 🗂 Projects Showcased
 
-### 🖊 Excalidraw Canvas Application
+### 🛒 Full-Stack E-Commerce Application
 
-Real-time collaborative drawing application enabling multiple users to draw simultaneously with smooth syncing.
+Product, account, cart, order, and checkout APIs on a modular NestJS backend, with JWT authentication and role-based access control.
+
+- **Tech:** React · Redux · TypeScript · Tailwind CSS · Node.js · NestJS · Express.js
+
+### 🖊 Real-Time Collaborative Canvas
+
+Shared drawing application built on Excalidraw and WebSockets.
 
 - **Tech:** Next.js · React · Redux Toolkit · WebSockets
-- Scalable Redux architecture for canvas state management
-- Reduced data-loss issues by ~30%
-- Real-time collaboration with efficient state syncing
 
----
+### 💬 Plug-and-Play Comment Library
 
-### 💬 Comment Library Module
-
-Reusable, plug-and-play comment module supporting threaded comments and real-time updates across projects.
+Reusable module with threaded comments and live updates, reducing update delays by 40%.
 
 - **Tech:** Next.js · TypeScript · Redux Toolkit · WebSockets
-- WebSocket-based live commenting, reducing delays by 40%
-- Modular API design improving integration time by 25%
-
----
-
-### 📹 Video Call Application
-
-Secure video calling system with authentication, meeting rooms, and comprehensive participant controls.
-
-- **Tech:** Jitsi · Next.js · React · Redux
-- Secure video calling with Jitsi SDK integration
-- 20% improvement in call stability and UI responsiveness
 
 ---
 
@@ -211,9 +204,9 @@ Secure video calling system with authentication, meeting rooms, and comprehensiv
 
 | Platform       | Link                                                                           |
 | -------------- | ------------------------------------------------------------------------------ |
-| 📧 Email       | [rishav.chat@gmail.com](mailto:rishav.chat@gmail.com)                          |
-| 💼 LinkedIn    | [linkedin.com/in/rishav-chatterjee](https://linkedin.com/in/rishav-chatterjee) |
-| 🐦 X / Twitter | [@twitter_Chatterji](https://x.com/twitter_Chatterji)                          |
+| 📧 Email       | [iamrishav2606@gmail.com](mailto:iamrishav2606@gmail.com)                          |
+| 💼 LinkedIn    | [linkedin.com/in/iamrishavchatterjee](https://www.linkedin.com/in/iamrishavchatterjee) |
+| 🐦 X / Twitter | [@Rishav_Chatter](https://x.com/Rishav_Chatter)                          |
 | 🐙 GitHub      | [github.com/rishav-Chatterjee](https://github.com/rishav-Chatterjee)           |
 
 </div>
@@ -222,7 +215,7 @@ Secure video calling system with authentication, meeting rooms, and comprehensiv
 
 <div align="center">
 
-**© 2024 Rishav Chatterjee. All rights reserved.**
+**© 2026 Rishav Chatterjee. All rights reserved.**
 
 _Built with Next.js · Deployed with GitHub Actions_
 

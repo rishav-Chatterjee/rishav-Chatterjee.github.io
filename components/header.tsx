@@ -1,48 +1,81 @@
-'use client';
+"use client";
 
-import { ThemeToggle } from './theme-toggle';
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { RESUME_FILENAME, RESUME_PATH, navigation, profile } from "@/lib/resume";
 
 export function Header() {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 glass backdrop-blur-xl border-b">
-      <div className="container mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
-        <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">
-          Rishav Chatterjee
+    <header
+      className="on-field sticky top-0 z-40 bg-field text-white"
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+    >
+      <div className="wrap flex h-16 items-center justify-between gap-4">
+        <a href="#main" className="text-lg font-bold tracking-tight">
+          {profile.name}
+        </a>
+
+        <div className="flex items-center gap-1">
+          <nav aria-label="Main" className="mr-2 hidden md:flex">
+            {navigation.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-lg px-3.5 py-2.5 font-medium transition-colors hover:bg-white/15"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <ThemeToggle />
+          <a
+            href={RESUME_PATH}
+            download={RESUME_FILENAME}
+            className="ml-1 hidden rounded-lg bg-white px-4 py-2.5 font-semibold text-[#1b319f] transition-colors hover:bg-note hover:text-[#14182b] md:block"
+          >
+            Resume
+          </a>
+          <button
+            type="button"
+            className="-mr-2 grid size-11 place-items-center rounded-lg md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          </button>
         </div>
-
-        <nav className="hidden md:flex items-center gap-1">
-          <button
-            onClick={() => scrollToSection('about')}
-            className="px-4 py-2 text-sm font-medium transition-smooth hover:text-blue-600"
-          >
-            About
-          </button>
-          <button
-            onClick={() => scrollToSection('experience')}
-            className="px-4 py-2 text-sm font-medium transition-smooth hover:text-blue-600"
-          >
-            Experience
-          </button>
-          <button
-            onClick={() => scrollToSection('projects')}
-            className="px-4 py-2 text-sm font-medium transition-smooth hover:text-blue-600"
-          >
-            Projects
-          </button>
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="px-4 py-2 text-sm font-medium transition-smooth hover:text-blue-600"
-          >
-            Contact
-          </button>
-        </nav>
-
       </div>
+
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="wrap absolute inset-x-0 top-full border-t border-white/20 bg-field pb-5 pt-2 shadow-xl md:hidden"
+        >
+          {navigation.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="block py-3 text-lg font-medium"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={RESUME_PATH}
+            download={RESUME_FILENAME}
+            className="mt-2 block rounded-lg bg-white py-3 text-center font-semibold text-[#1b319f]"
+          >
+            Download resume
+          </a>
+        </nav>
+      )}
     </header>
   );
 }

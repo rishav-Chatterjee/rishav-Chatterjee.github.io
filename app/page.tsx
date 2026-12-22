@@ -1,21 +1,29 @@
-import { Header } from '@/components/header';
-import { Hero } from '@/components/hero';
-import { About } from '@/components/about';
-import { Experience } from '@/components/experience';
-import { Projects } from '@/components/projects';
-import { Contact } from '@/components/contact';
-import { Footer } from '@/components/footer';
+import { Header } from "@/components/header";
+import { Hero } from "@/components/hero";
+import { Results } from "@/components/results";
+import { Experience } from "@/components/experience";
+import { Projects } from "@/components/projects";
+import { Skills } from "@/components/skills";
+import { Contact } from "@/components/contact";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <>
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-md bg-note px-4 py-3 font-semibold text-[#14182b] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
       <Header />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
+      <main id="main">
+        <Hero />
+        <Results />
+        <Experience />
+        <Projects />
+        <Skills />
+      </main>
       <Contact />
-      <Footer />
-    </div>
+    </>
   );
 }
