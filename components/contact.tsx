@@ -1,89 +1,55 @@
-"use client";
+import type { SVGProps } from "react";
+import { Github, Linkedin } from "lucide-react";
+import { profile } from "@/lib/resume";
 
-import { Mail, Linkedin, Github, Phone, Twitter } from "lucide-react";
+function XLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z" />
+    </svg>
+  );
+}
+
+const links = [
+  { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
+  { label: "GitHub", href: profile.github, icon: Github },
+  { label: "X", href: profile.x, icon: XLogo },
+];
 
 export function Contact() {
-  const contacts = [
-    {
-      label: "Email",
-      value: "iamrishav2606@gmail.com",
-      href: "mailto:iamrishav2606@gmail.com",
-      icon: Mail,
-    },
-    {
-      label: "LinkedIn",
-      value: "linkedin.com/in/iamrishavchatterjee",
-      href: "https://linkedin.com/in/iamrishavchatterjee",
-      icon: Linkedin,
-    },
-    {
-      label: "X",
-      value: "x.com/Rishav_Chatter",
-      href: "https://x.com/Rishav_Chatter",
-      icon: Twitter,
-    },
-
-    {
-      label: "GitHub",
-      value: "github.com/rishav-Chatterjee",
-      href: "https://github.com/rishav-Chatterjee",
-      icon: Github,
-    },
-  ];
-
   return (
-    <section id="contact" className="pt-20 pb-10 px-4 md:px-6">
-      <div className="container mx-auto max-w-4xl space-y-12">
-        <div className="text-center space-y-4">
-          <h2 className="text-4xl md:text-5xl font-bold">Get In Touch</h2>
-          <p className="text-lg text-muted-foreground">
-            Let's collaborate and build something amazing together
-          </p>
-        </div>
-
-        <div className="glass p-12 space-y-8">
-          <p className="text-center text-lg text-foreground leading-relaxed">
-            I'm always interested in hearing about new projects and
-            opportunities. Feel free to reach out through any of the channels
-            below.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {contacts.map((contact, idx) => {
-              const Icon = contact.icon;
-              return (
-                <a
-                  key={idx}
-                  href={contact.href}
-                  target={
-                    contact.href.startsWith("http") ? "_blank" : undefined
-                  }
-                  rel={
-                    contact.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="group p-6 glass rounded-xl flex items-start gap-4 transition-smooth hover:bg-white/15 dark:hover:bg-white/10"
-                >
-                  <Icon className="h-6 w-6 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-1" />
-                  <div className="space-y-1">
-                    <p className="font-semibold text-foreground">
-                      {contact.label}
-                    </p>
-                    <p className="text-sm text-muted-foreground group-hover:text-foreground transition-smooth break-all">
-                      {contact.value}
-                    </p>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="text-center text-sm text-muted-foreground">
-          <p>Location: Tribeni, Hooghly, West Bengal, India</p>
+    <footer id="contact" className="on-field bg-field text-white">
+      <div className="wrap pb-8 pt-20 md:pt-28">
+        <h2 className="text-4xl font-bold tracking-tight md:text-5xl">Let&rsquo;s talk</h2>
+        <p className="mt-4 max-w-[36rem] text-lg leading-relaxed text-white/90">
+          Have a role or a project in mind? Email is the best way to reach me.
+        </p>
+        <a
+          href={`mailto:${profile.email}`}
+          className="mt-8 inline-block text-[clamp(1.25rem,5vw,3rem)] font-bold tracking-tight underline decoration-note decoration-4 underline-offset-8 hover:text-note"
+        >
+          {profile.email}
+        </a>
+        <ul className="mt-10 flex flex-wrap gap-3">
+          {links.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-white/50 px-5 py-3 font-semibold transition-colors hover:bg-white/15"
+              >
+                <Icon className="size-5" aria-hidden />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-20 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/30 pt-6 text-[0.9375rem] text-white/85">
+          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <p>{profile.location}</p>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }
